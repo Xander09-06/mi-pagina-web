@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AnimeLab - Portal de Anime</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Menú responsivo -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">AnimeLab</div>
+            <button class="menu-toggle" id="menuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#personajes">Personajes</a></li>
+                <li><a href="#galeria">Galería</a></li>
+                <li><a href="#noticias">Noticias</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+            <button class="theme-toggle" id="themeToggle">🌙</button>
+            <button class="music-toggle" id="musicToggle">🔇</button>
+        </nav>
+    </header>
+
+    <!-- Música de fondo -->
+    <audio id="bgMusic" loop>
+        <source src="assets/videoplayback.weba" type="audio/mpeg">
+    </audio>
+
+    <!-- Sección principal -->
+    <main>
+        <section id="inicio" class="hero">
+            <h1 class="animated-title">Bienvenido a AnimeLab</h1>
+            <p>Tu portal favorito de anime y manga</p>
+        </section>
+
+        <!-- Sección de Personajes  -->
+        <section id="personajes" class="personajes-section">
+            <h2>Personajes Destacados</h2>
+            <div class="personajes-grid">
+                <!-- Personaje existente -->
+                <div class="personaje-card" onclick="abrirModal('Ash_ketchum')">
+                    <img src="assets/Ash Ketchum.jpeg" alt="Ash Ketchum onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22300%22%3E%3Crect fill=%22%23ff9800%22 width=%22200%22 height=%22300%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 fill=%22white%22 font-size=%2220%22%3ENaruto%3C/text%3E%3C/svg%3E'">
+                    <h3>Ash Ketchum</h3>
+                    <p>El entrenador que queria ser campeón</p>
+                    <span class="frase">"¡Pikachu yo te elijo!"</span>
+                </div>
+
+                <!-- Nuevo Personaje -->
+                <div class="personaje-card" onclick="abrirModal('Pikachu')">
+                    <img src="assets/Pikachu.jpeg" alt="Pikachu" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22300%22%3E%3Crect fill=%22%23e91e63%22 width=%22200%22 height=%22300%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 fill=%22white%22 font-size=%2220%22%3ESakura%3C/text%3E%3C/svg%3E'">
+                    <h3>Pikachu</h3>
+                    <p>Mejor amigo de ash ketchum</p>
+                    <span class="frase">"¡pika pikaaa!"</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Modal para personajes -->
+        <div id="modalPersonaje" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="cerrarModal()">&times;</span>
+                <div id="modalBody"></div>
+            </div>
+        </div>
+
+       <!-- MEJORA 2: Galería de imágenes ampliada -->
+    <section class="gallery-section" id="galeria">
+        <div class="container">
+            <h2 class="section-title">Galería Pokémon</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/1.png" alt="Bulbasaur">
+                    <div class="gallery-overlay">
+                        <p>Bulbasaur - Tipo Planta/Veneno</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/4.png" alt="Charmander">
+                    <div class="gallery-overlay">
+                        <p>Charmander - Tipo Fuego</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/7.png" alt="Squirtle">
+                    <div class="gallery-overlay">
+                        <p>Squirtle - Tipo Agua</p>
+                    </div>
+                </div>
+                <!-- 3 NUEVAS IMÁGENES -->
+                <div class="gallery-item">
+                    <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/150.png" alt="Mewtwo">
+                    <div class="gallery-overlay">
+                        <p>Mewtwo - Tipo Psíquico</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/149.png" alt="Dragonite">
+                    <div class="gallery-overlay">
+                        <p>Dragonite - Tipo Dragón/Volador</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/94.png" alt="Gengar">
+                    <div class="gallery-overlay">
+                        <p>Gengar - Tipo Fantasma/Veneno</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+        <!-- Sección de Noticias -->
+        <section id="noticias" class="noticias-section">
+            <h2>Próximos Estrenos</h2>
+            <div class="noticias-grid">
+                <div class="noticia-card">
+                    <img src="assets/leyendas.jpeg" alt="Noticia 1" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22200%22%3E%3Crect fill=%22%23607d8b%22 width=%22300%22 height=%22200%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 fill=%22white%22%3ENoticia%3C/text%3E%3C/svg%3E'">
+                    <h3>Leyendas pokémon A-Z</h3>
+                    <p class="fecha">Se lanzará a finales de 2025</p>
+                    <p class="descripcion-corta">La esperada continuación llegará...</p>
+                    <button class="btn-leer-mas" onclick="mostrarNoticia(1)">Leer más</button>
+                    <div class="noticia-completa" id="noticia1" style="display:none;">
+                        <p>Se ambientará en la ciudad de Lumiose, en la región de Kalos. Se podrá conseguir al Pokémon mítico Diancie</p>
+                    </div>
+                </div>
+                <div class="noticia-card">
+                    <img src="assets/leyendas.jpeg" alt="Noticia 2" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22200%22%3E%3Crect fill=%22%23795548%22 width=%22300%22 height=%22200%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 fill=%22white%22%3ENoticia%3C/text%3E%3C/svg%3E'">
+                    <h3>Película especial anunciada</h3>
+                    <p class="fecha">10 de noviembre, 2025</p>
+                    <p class="descripcion-corta">Un nuevo proyecto cinematográfico sorprende a los fans...</p>
+                    <button class="btn-leer-mas" onclick="mostrarNoticia(2)">Leer más</button>
+                    <div class="noticia-completa" id="noticia2" style="display:none;">
+                        <p>El estudio de animación ha confirmado una película original que explorará una historia paralela nunca antes vista. El estreno está programado para verano de 2026 en cines de todo el mundo.</p>
+                    </div>
+                </div>
+                <div class="noticia-card">
+                    <img src="assets/POKEMON-WINDS-e-WAVES-leakkati.jpg" alt="Noticia 3" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22200%22%3E%3Crect fill=%22%23009688%22 width=%22300%22 height=%22200%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 fill=%22white%22%3ENoticia%3C/text%3E%3C/svg%3E'">
+                    <h3>Colaboración internacional</h3>
+                    <p class="fecha">En 2026.....</p>
+                    <p class="descripcion-corta">Algo extraordinario esta por llegar......</p>
+                    <button class="btn-leer-mas" onclick="mostrarNoticia(3)">Leer más</button>
+                    <div class="noticia-completa" id="noticia3" style="display:none;">
+                        <p>La llegada de un nuevo juego de simulación de vida llamado Pokémon Pokopia para Nintendo Switch 2, y el inicio de la Décima Generación de Pokémon (Wind and Waves) con Pokémon de tipo megaevolución.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Formulario de Contacto -->
+        <section id="contacto" class="contacto-section">
+            <h2>Contacto</h2>
+            <form id="contactForm" novalidate>
+                <div class="form-group">
+                    <label for="nombre">Nombre:</label>
+                    <input type="text" id="nombre" name="nombre" required>
+                    <span class="error-msg" id="errorNombre"></span>
+                </div>
+                <div class="form-group">
+                    <label for="email">Correo electrónico:</label>
+                    <input type="email" id="email" name="email" required>
+                    <span class="error-msg" id="errorEmail"></span>
+                </div>
+                <div class="form-group">
+                    <label for="mensaje">Mensaje:</label>
+                    <textarea id="mensaje" name="mensaje" rows="5" required></textarea>
+                    <span class="error-msg" id="errorMensaje"></span>
+                </div>
+                <button type="submit" class="btn-enviar">Enviar</button>
+            </form>
+            <div id="mensajeExito" class="mensaje-exito" style="display:none;">
+                ¡Mensaje enviado correctamente! ✓
+            </div>
+        </section>
+
+        <!-- Sección Acerca -->
+        <div class="acerca-container">
+            <button class="btn-acerca" id="btnAcerca">Acerca de AnimeLab</button>
+            <div class="acerca-content" id="acercaContent">
+                <h3>Créditos del Proyecto</h3>
+                <p><strong>Proyecto:</strong> AnimeLab - Portal de Anime Interactivo</p>
+                <p><strong>Desarrollador:</strong> Xander Gonzalez Ek</p>
+                <p><strong>Grupo:</strong> TTD-4A</p>
+                <p><strong>Asignatura:</strong> Desarrollo Web</p>
+                <p><strong>Profesor:</strong> I.S.C. Emmanuel De Atocha Pérez Ojeda</p>
+                <p><strong>Institución:</strong> Universidad tecnologica del centro</p>
+                <p class="descripcion-proyecto">
+                    Este proyecto integra HTML5, CSS3 y JavaScript para crear una experiencia web dinámica
+                    e interactiva dedicada al mundo del anime. Incluye funcionalidades como modo oscuro,
+                    galerías responsivas, formularios validados y elementos multimedia.
+                </p>
+                <div class="redes-sociales">
+                    <a href="#" target="_blank">Portfolio</a>
+                    <a href="#" target="_blank">GitHub</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer dinámico -->
+    <footer>
+        <div class="footer-content">
+            <p>&copy; <span id="currentYear"></span> AnimeLab. Todos los derechos reservados.</p>
+            <div class="social-icons">
+                <a href="https://instagram.com" target="_blank" class="social-icon instagram">📷</a>
+                <a href="https://youtube.com" target="_blank" class="social-icon youtube">▶️</a>
+                <a href="https://facebook.com" target="_blank" class="social-icon facebook">👥</a>
+                <a href="https://twitter.com" target="_blank" class="social-icon twitter">🐦</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
